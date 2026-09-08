@@ -756,11 +756,11 @@ const MarkdownDocs = ({ section, onReadingChange }) => {
     >
       <div className="docs-file-manager__toolbar">
         <label className="docs-search">
-          <span>Search files</span>
+          <span>Search notes</span>
           <input
             type="search"
             value={query}
-            placeholder="file name or topic"
+            placeholder="title, topic, or module"
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
