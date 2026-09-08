@@ -1831,17 +1831,30 @@
    Docs page and file-manager reader
    ========================================================================== */
 
+/* One centred column for the whole docs page. The masthead, the search row and
+   the notes list all resolve to the same edges instead of each finding its own,
+   and the page sits in the middle of the screen rather than hugging the left. */
 .docs-page {
+  --docs-column: 72rem;
+  --docs-gutter: clamp(1rem, 4vw, 2rem);
+
   min-height: calc(100vh - var(--header-h));
 }
 
+/* The gutter is padding here, so the cap has to include it or the masthead
+   would sit one gutter inside the list below it. */
 .docs-page__masthead {
-  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2rem) var(--sp-6);
+  max-width: calc(var(--docs-column) + 2 * var(--docs-gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5rem) var(--docs-gutter) var(--sp-6);
 }
 
 .docs-page__heading {
-  max-width: 58rem;
+  max-width: 52rem;
+  margin-inline: auto;
+  text-align: center;
 }
+
 
 .docs-page--reading .docs-page__masthead {
   display: none;
@@ -1850,7 +1863,7 @@
 /* The reader runs the full page width on purpose - the docs page is a reading
    surface, not a marketing column, and the notes carry wide tables and code. */
 .docs-page__workspace {
-  padding: 0 clamp(1rem, 4vw, 2rem) var(--section-gap);
+  padding: 0 var(--docs-gutter) var(--section-gap);
 }
 
 .docs-page--reading .docs-page__workspace {
@@ -1932,7 +1945,13 @@
    Repository button sit over the list instead of drifting to the page edge. */
 .docs-index,
 .docs-file-manager__toolbar {
-  max-width: 72rem;
+  /* width:100% is load-bearing. The toolbar is a grid item, and `margin-inline:
+     auto` there overrides the default stretch and collapses the item to its
+     content width - the search field and the Repository button ended up huddled
+     in the middle instead of spanning the list. */
+  width: 100%;
+  max-width: var(--docs-column);
+  margin-inline: auto;
 }
 
 .docs-index {
@@ -2370,10 +2389,12 @@
    Docs hub
    ========================================================================== */
 
+/* The repository picker shares the notes index's column so the two docs pages
+   line up when you move between them. */
 .docs-hub {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem) var(--section-gap);
+  max-width: calc(var(--docs-column) + 2 * var(--docs-gutter));
+  margin-inline: auto;
+  padding: 0 var(--docs-gutter) var(--section-gap);
 }
 
 .docs-hub__grid {
