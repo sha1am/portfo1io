@@ -143,6 +143,39 @@ export const projectCards = [
   },
 ];
 
+/**
+ * Section order for the docs index.
+ *
+ * The reader groups notes under these headings, in this order. A note whose
+ * category is not listed here falls into a trailing "More notes" group rather
+ * than disappearing, so a module pushed to the repo shows up on the site before
+ * anyone gets round to writing its metadata below.
+ */
+const ALGORITHM_SECTIONS = [
+  { name: 'Start here', blurb: 'Scope, conventions, and the map of everything else.' },
+  {
+    name: 'Foundations',
+    blurb: 'Correctness, analysis, and the habits the rest of the archive assumes.',
+  },
+  {
+    name: 'Data structures',
+    blurb: 'Sorting, dictionaries, trees, and the cost models behind them.',
+  },
+  {
+    name: 'Design techniques',
+    blurb: 'The two general strategies for optimisation problems.',
+  },
+  { name: 'Graphs', blurb: 'Traversal, spanning trees, shortest paths, and flow.' },
+  {
+    name: 'Search and strings',
+    blurb: 'Exhaustive search done well, and matching text at scale.',
+  },
+  {
+    name: 'Intractability',
+    blurb: 'Proving a problem is hard, and what to do once it is.',
+  },
+];
+
 export const docsRepositories = [
   {
     id: 'algorithm',
@@ -150,7 +183,10 @@ export const docsRepositories = [
     eyebrow: 'Docs',
     title: 'Algorithms notes, readable from the portfolio.',
     description:
-      'A GitHub-backed reader for my Skiena + CLRS study archive, with module search and formatted Markdown preview.',
+      'Unified notes from Skiena (TADM 3e) and CLRS (4e), with C++17 implementations. Written for SDE-2 interview preparation and kept in sync with the repository.',
+    sections: ALGORITHM_SECTIONS,
+    /* Working files that live in the folder but are not study notes. */
+    hidden: ['RENAME-PASS-STATUS.md'],
     repository: {
       owner: 'sha1am',
       name: 'finalGrind',
@@ -168,104 +204,134 @@ export const docsRepositories = [
       {
         name: 'README.md',
         title: 'Archive Overview',
-        category: 'Start',
-        summary: 'Scope, refinement status, sources, and C++ conventions.',
+        category: 'Start here',
+        summary: 'Scope, refinement status, sources, and the C++ conventions used throughout.',
       },
       {
         name: 'INDEX.md',
         title: 'Study Index',
-        category: 'Map',
-        summary: 'Module map, CLRS-Skiena crosswalk, and revision order.',
+        category: 'Start here',
+        summary: 'Module map, the CLRS-Skiena crosswalk, and a suggested revision order.',
       },
       {
         name: 'M01-foundations.md',
         title: 'Foundations of Algorithm Design',
         category: 'Foundations',
-        summary: 'Correctness, loop invariants, and algorithm design basics.',
+        summary: 'Specification, counterexamples, loop invariants, and proof by induction.',
       },
       {
         name: 'M02-asymptotics.md',
         title: 'Asymptotics and the Analysis Toolkit',
         category: 'Foundations',
-        summary: 'Growth rates, notation, summations, and analysis habits.',
+        summary: 'Growth rates, the notation family, summations, and analysis habits.',
       },
       {
         name: 'M03-divide-conquer.md',
         title: 'Divide and Conquer and Recurrences',
         category: 'Foundations',
-        summary: 'Recursive design, recurrence solving, and master theorem use.',
+        summary: 'Recursive design, recursion trees, substitution, and the master theorem.',
       },
       {
         name: 'M04-randomization.md',
         title: 'Randomization and Probabilistic Analysis',
         category: 'Foundations',
-        summary: 'Indicator variables, randomized algorithms, and expected cost.',
+        summary: 'Indicator variables, expected cost, and randomized algorithm design.',
       },
       {
         name: 'M05-sorting.md',
         title: 'Sorting and Order Statistics',
         category: 'Data structures',
-        summary: 'Comparison sorting, linear-time sorting, heaps, and selection.',
+        summary: 'Comparison sorting, the lower bound, linear-time sorts, heaps, and selection.',
       },
       {
         name: 'M06-elementary-ds.md',
         title: 'Elementary Data Structures',
         category: 'Data structures',
-        summary: 'Arrays, lists, stacks, queues, and representation tradeoffs.',
+        summary: 'Arrays, lists, stacks, queues, and the representation tradeoffs between them.',
       },
       {
         name: 'M07-hashing.md',
         title: 'Hashing',
         category: 'Data structures',
-        summary: 'Hash tables, collision strategies, and expected performance.',
+        summary: 'Hash functions, collision strategies, open addressing, and expected performance.',
       },
       {
         name: 'M08-search-trees.md',
         title: 'Search Trees and Augmentation',
         category: 'Data structures',
-        summary: 'BSTs, balanced trees, B-trees, and augmented structures.',
+        summary: 'BSTs, balanced trees, B-trees, and augmenting a structure to answer new queries.',
       },
       {
-        name: 'M09amortized.md',
+        name: 'M09-amortized.md',
         title: 'Amortized Analysis',
-        category: 'Analysis',
-        summary: 'Aggregate, accounting, and potential-method analysis.',
-      },
-      {
-        name: 'M10unionfind.md',
-        title: 'Disjoint Sets / Union-Find',
         category: 'Data structures',
-        summary: 'Make-set, find, union, path compression, and union by rank.',
+        summary: 'Aggregate, accounting, and potential methods, and the dynamic array.',
       },
       {
-        name: 'M11dynamicprogramming.md',
+        name: 'M10-union-find.md',
+        title: 'Disjoint Sets and Union-Find',
+        category: 'Data structures',
+        summary: 'Union by rank, path compression, and the inverse Ackermann bound.',
+      },
+      {
+        name: 'M11-dynamic-programming.md',
         title: 'Dynamic Programming',
         category: 'Design techniques',
-        summary: 'State design, recurrence choice, reconstruction, and patterns.',
+        summary: 'Optimal substructure, overlapping subproblems, and the classic recurrences.',
       },
       {
-        name: 'M12greedy.md',
+        name: 'M12-greedy.md',
         title: 'Greedy Algorithms',
         category: 'Design techniques',
-        summary: 'Greedy-choice proofs, exchange arguments, and canonical uses.',
+        summary: 'The greedy-choice property, exchange arguments, and where greed fails.',
       },
       {
-        name: 'M13graphstraversal.md',
+        name: 'M13-graphs-traversal.md',
         title: 'Graph Representation and Traversal',
         category: 'Graphs',
-        summary: 'Graph storage, BFS, DFS, topological sort, and SCCs.',
+        summary: 'Adjacency structures, BFS, DFS, topological sort, and connectivity.',
       },
       {
-        name: 'M14mst.md',
+        name: 'M14-mst.md',
         title: 'Minimum Spanning Trees',
         category: 'Graphs',
-        summary: 'Kruskal, Prim, cut properties, and implementation details.',
+        summary: 'Cut and cycle properties, Kruskal, Prim, and why both are correct.',
       },
       {
-        name: 'M15shortestpaths.md',
+        name: 'M15-shortest-paths.md',
         title: 'Shortest Paths',
         category: 'Graphs',
-        summary: 'Bellman-Ford, Dijkstra, DAG paths, and all-pairs paths.',
+        summary: 'Bellman-Ford, Dijkstra, DAG paths, and the all-pairs algorithms.',
+      },
+      {
+        name: 'M16-network-flow.md',
+        title: 'Network Flow and Matching',
+        category: 'Graphs',
+        summary: 'Max-flow min-cut, Ford-Fulkerson through Dinic, and bipartite matching.',
+      },
+      {
+        name: 'M17-backtracking.md',
+        title: 'Combinatorial Search and Backtracking',
+        category: 'Search and strings',
+        summary: 'State spaces, pruning, branch and bound, and what to do when n is small.',
+      },
+      {
+        name: 'M18-strings.md',
+        title: 'String Matching and Suffix Structures',
+        category: 'Search and strings',
+        summary: 'Rabin-Karp, automata, KMP, Z, Boyer-Moore, and suffix trees and arrays.',
+      },
+      {
+        name: 'M19-np-completeness.md',
+        title: 'NP-Completeness and Reductions',
+        category: 'Intractability',
+        summary: 'Reductions, the core hard problems, and the methodology for proving hardness.',
+      },
+      {
+        name: 'M20-heuristics.md',
+        title: 'Coping With Hard Problems',
+        category: 'Intractability',
+        summary: 'Approximation ratios, local search, simulated annealing, and heuristics that ship.',
       },
     ],
   },
@@ -276,6 +342,7 @@ export const docsRepositories = [
   //   eyebrow: 'Docs',
   //   title: 'Another documentation set',
   //   description: 'Description of this documentation set.',
+  //   sections: [ ... ],
   //   repository: { ... },
   //   files: [ ... ],
   // },
