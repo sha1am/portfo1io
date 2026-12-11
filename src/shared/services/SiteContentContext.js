@@ -55,7 +55,6 @@ export const SiteContentProvider = ({ children }) => {
     fetch(`${SUPABASE_URL}/rest/v1/site_content?id=eq.portfolio&select=content`, {
       headers: {
         apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
         Accept: 'application/json',
       },
     })

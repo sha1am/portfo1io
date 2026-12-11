@@ -4,7 +4,7 @@
  * Never put a Supabase service_role/secret key in this file.
  */
 window.PORTFOLIO_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://xjhvrmggnevfsxaomdqp.supabase.co',
+  supabaseAnonKey: 'sb_publishable_JzpaZBHoez6NiHMWYCYtmQ_JvdAii1s',
   adminEmail: 'shadab.connect17@gmail.com',
 };
