@@ -6,31 +6,56 @@ import { useEffect } from 'react';
  */
 export const useReveal = () => {
   useEffect(() => {
-    const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
-    if (nodes.length === 0) return undefined;
-
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      nodes.forEach((node) => node.classList.add('is-revealed'));
-      return undefined;
-    }
+    const supportsIntersectionObserver = 'IntersectionObserver' in window;
+    const observer =
+      !prefersReducedMotion && supportsIntersectionObserver
+        ? new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+          )
+        : null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            observer.unobserve(entry.target);
-          }
+    const observeReveals = (root) => {
+      const nodes = [];
+      if (root.nodeType === Node.ELEMENT_NODE && root.matches('[data-reveal]')) {
+        nodes.push(root);
+      }
+      if (typeof root.querySelectorAll === 'function') {
+        nodes.push(...root.querySelectorAll('[data-reveal]'));
+      }
+
+      nodes.forEach((node) => {
+        if (node.classList.contains('is-revealed')) return;
+        if (observer) observer.observe(node);
+        else node.classList.add('is-revealed');
+      });
+    };
+
+    observeReveals(document);
+
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) observeReveals(node);
         });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
-    );
+      });
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
 
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    return () => {
+      observer?.disconnect();
+      mutations.disconnect();
+    };
   }, []);
 };
