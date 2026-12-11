@@ -30,7 +30,7 @@ const MoonIcon = () => (
   </svg>
 );
 
-const SiteHeader = ({ navigationItems }) => {
+const SiteHeader = ({ navigationItems, brandName = 'Shadab Alam', brandRole = 'Backend Engineer' }) => {
   const { theme, toggleTheme } = useTheme();
   const { progress, isScrolled } = useScrollState();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -159,8 +159,8 @@ const SiteHeader = ({ navigationItems }) => {
             SA
           </span>
           <span className="brand-text">
-            <span className="brand-name">Shadab Alam</span>
-            <span className="brand-role">Backend Engineer</span>
+            <span className="brand-name">{brandName}</span>
+            <span className="brand-role">{brandRole}</span>
           </span>
         </Link>
 

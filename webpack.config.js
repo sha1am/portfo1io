@@ -46,7 +46,10 @@ module.exports = (env, argv) => {
           vendor: {
             test: /[\\/]node_modules[\\/]/,
             name: 'vendor',
-            chunks: 'all',
+            // Keep route-only dependencies (including the Supabase auth and
+            // storage SDK) in async chunks instead of the public site's first
+            // download.
+            chunks: 'initial',
           },
         },
       },

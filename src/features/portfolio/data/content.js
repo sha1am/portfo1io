@@ -39,9 +39,10 @@ export const heroContent = {
   secondaryActionLabel: 'Get In Touch',
 };
 
-export const resumeAsset = createGoogleDriveAsset(
-  'https://drive.google.com/file/d/1U7jxgyAmCYZg3Fca-T3ySrZcrYZDvDto/view?usp=drivesdk'
-);
+const DEFAULT_RESUME_LINK =
+  'https://drive.google.com/file/d/1U7jxgyAmCYZg3Fca-T3ySrZcrYZDvDto/view?usp=drivesdk';
+
+export const resumeAsset = createGoogleDriveAsset(DEFAULT_RESUME_LINK);
 
 /**
  * Solved counts come from `coding-stats.json`, which `npm run stats`
@@ -422,3 +423,22 @@ export const contactCards = [
   { label: 'GitHub', value: 'github.com/sha1am', href: 'https://github.com/sha1am', icon: 'github', external: true },
   { label: 'LinkedIn', value: 'linkedin.com/in/sha1am', href: 'https://www.linkedin.com/in/sha1am/', icon: 'linkedin', external: true },
 ];
+
+/**
+ * Public defaults for the Supabase-backed owner editor. Keeping these beside
+ * the existing portfolio data makes an unconfigured project render exactly as
+ * before and gives the admin form a complete starting document.
+ */
+export const DEFAULT_SITE_CONTENT = {
+  heroContent,
+  resumeLink: DEFAULT_RESUME_LINK,
+  profileImageUrl: '',
+  socialLinks,
+  stats,
+  aboutSection,
+  skillsSection,
+  projectCards,
+  experienceCards,
+  achievementsSection,
+  contactCards,
+};

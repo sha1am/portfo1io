@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { docsNavigationItems, docsRepositories, socialLinks } from './data/content';
+import { docsNavigationItems, docsRepositories } from './data/content';
 import { A11Y } from '../../shared/constants';
 import { useReveal } from '../../shared/hooks/useReveal';
+import { useSiteContent } from '../../shared/services/SiteContentContext';
 import BackToTop from './components/BackToTop';
 import Icon from './components/Icon';
 import SiteFooter from './components/SiteFooter';
@@ -10,6 +11,7 @@ import SiteHeader from './components/SiteHeader';
 
 const DocsHubPage = () => {
   useReveal();
+  const { siteContent } = useSiteContent();
 
   return (
     <div className="app-shell docs-shell" id="top">
@@ -19,7 +21,11 @@ const DocsHubPage = () => {
 
       <div className="app-backdrop" aria-hidden="true" />
 
-      <SiteHeader navigationItems={docsNavigationItems} />
+      <SiteHeader
+        navigationItems={docsNavigationItems}
+        brandName={siteContent.heroContent.name}
+        brandRole={siteContent.heroContent.roles[0]}
+      />
 
       <main className="main docs-page" id="main">
         <section className="docs-page__masthead" data-reveal>
@@ -61,7 +67,11 @@ const DocsHubPage = () => {
         </section>
       </main>
 
-      <SiteFooter socialLinks={socialLinks} navigationItems={docsNavigationItems} />
+      <SiteFooter
+        socialLinks={siteContent.socialLinks}
+        navigationItems={docsNavigationItems}
+        brandName={siteContent.heroContent.name}
+      />
       <BackToTop />
     </div>
   );

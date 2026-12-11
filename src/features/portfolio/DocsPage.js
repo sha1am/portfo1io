@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { docsRepositories, socialLinks, docsNavigationItems } from './data/content';
+import { docsRepositories, docsNavigationItems } from './data/content';
 import { A11Y } from '../../shared/constants';
 import { useReveal } from '../../shared/hooks/useReveal';
+import { useSiteContent } from '../../shared/services/SiteContentContext';
 import MarkdownDocs from './components/MarkdownDocs';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
@@ -10,6 +11,7 @@ import BackToTop from './components/BackToTop';
 
 const DocsPage = () => {
   useReveal();
+  const { siteContent } = useSiteContent();
   const { repoId } = useParams();
   const [isReadingDoc, setIsReadingDoc] = useState(false);
 
@@ -26,7 +28,11 @@ const DocsPage = () => {
 
       <div className="app-backdrop" aria-hidden="true" />
 
-      <SiteHeader navigationItems={docsNavigationItems} />
+      <SiteHeader
+        navigationItems={docsNavigationItems}
+        brandName={siteContent.heroContent.name}
+        brandRole={siteContent.heroContent.roles[0]}
+      />
 
       <main className={`main docs-page${isReadingDoc ? ' docs-page--reading' : ''}`} id="main">
         <section className="docs-page__masthead" id="docs" data-reveal>
@@ -45,7 +51,11 @@ const DocsPage = () => {
         </section>
       </main>
 
-      <SiteFooter socialLinks={socialLinks} navigationItems={docsNavigationItems} />
+      <SiteFooter
+        socialLinks={siteContent.socialLinks}
+        navigationItems={docsNavigationItems}
+        brandName={siteContent.heroContent.name}
+      />
       <BackToTop />
     </div>
   );

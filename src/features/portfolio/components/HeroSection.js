@@ -34,6 +34,7 @@ const HeroSection = ({
   heroContent,
   socialLinks,
   resumeAsset,
+  profileImageUrl,
   codingProfiles,
   codingStatsUpdatedAt,
 }) => (
@@ -102,8 +103,8 @@ const HeroSection = ({
           <span className="portrait__glow" aria-hidden="true" />
           <img
             className="portrait__image"
-            src={portrait}
-            alt="Shadab Alam"
+            src={profileImageUrl || portrait}
+            alt={heroContent.name}
             width="420"
             height="420"
             fetchpriority="high"

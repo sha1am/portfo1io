@@ -1,20 +1,12 @@
 import React from 'react';
 import {
-  aboutSection,
-  achievementsSection,
   codingProfiles,
   codingStatsUpdatedAt,
-  contactCards,
-  experienceCards,
-  heroContent,
   navigationItems,
-  projectCards,
-  resumeAsset,
-  skillsSection,
-  socialLinks,
-  stats,
 } from './data/content';
 import { A11Y } from '../../shared/constants';
+import { createGoogleDriveAsset } from '../../shared/utils/googleDrive';
+import { useSiteContent } from '../../shared/services/SiteContentContext';
 import { useReveal } from '../../shared/hooks/useReveal';
 import SpaceshipEasterEgg from '../spaceship/SpaceshipEasterEgg';
 import '../spaceship/spaceship.css';
@@ -29,6 +21,19 @@ import StatsStrip from './components/StatsStrip';
 
 const PortfolioPage = () => {
   useReveal();
+  const { siteContent } = useSiteContent();
+  const {
+    aboutSection,
+    achievementsSection,
+    contactCards,
+    experienceCards,
+    heroContent,
+    projectCards,
+    skillsSection,
+    socialLinks,
+    stats,
+  } = siteContent;
+  const resumeAsset = createGoogleDriveAsset(siteContent.resumeLink);
 
   return (
     <div className="app-shell" id="top">
@@ -38,13 +43,18 @@ const PortfolioPage = () => {
 
       <div className="app-backdrop" aria-hidden="true" />
 
-      <SiteHeader navigationItems={navigationItems} />
+      <SiteHeader
+        navigationItems={navigationItems}
+        brandName={heroContent.name}
+        brandRole={heroContent.roles[0]}
+      />
 
       <main className="main" id="main">
         <HeroSection
           heroContent={heroContent}
           socialLinks={socialLinks}
           resumeAsset={resumeAsset}
+          profileImageUrl={siteContent.profileImageUrl}
           codingProfiles={codingProfiles}
           codingStatsUpdatedAt={codingStatsUpdatedAt}
         />
@@ -194,7 +204,11 @@ const PortfolioPage = () => {
         </SectionPanel>
       </main>
 
-      <SiteFooter socialLinks={socialLinks} navigationItems={navigationItems} />
+      <SiteFooter
+        socialLinks={socialLinks}
+        navigationItems={navigationItems}
+        brandName={heroContent.name}
+      />
       <BackToTop />
       <SpaceshipEasterEgg />
     </div>

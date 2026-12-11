@@ -18,9 +18,11 @@ Pages.
 - **Accessible by default.** Skip link, visible focus rings, labelled controls,
   Escape-to-close and scroll-lock on the mobile menu, and a full
   `prefers-reduced-motion` path that disables every animation.
-- **Content-driven.** All copy, roles, projects and links live in
-  `src/features/portfolio/data/content.js` — no JSX edits needed to update the
-  site's content.
+- **Content-driven.** The checked-in content provides defaults; after the
+  one-time Supabase setup, portfolio changes can be published from `/admin`.
+- **Owner editor.** Sign in with `shadab.connect17@gmail.com` to update copy,
+  projects, work history, links, résumé, and profile photo. Database policies
+  restrict writes and image uploads to that Google account.
 - **Self-updating coding stats.** LeetCode and Codeforces solved counts are
   pulled from each platform's API at build time and refreshed daily by CI.
 
@@ -66,23 +68,74 @@ src/
 ├── shared/
 │   ├── constants/            Theme, storage keys, a11y labels
 │   ├── hooks/                useTheme, useActiveSection, useScrollState, useReveal
+│   ├── services/             Supabase client and shared portfolio content
 │   └── utils/                Google Drive URL helpers
 ├── features/portfolio/
-│   ├── PortfolioPage.js      Page composition
+│   ├── PortfolioPage.js      Public page composition
+│   ├── AdminPage.js          Owner-only content editor
 │   ├── portfolio.css         Design tokens + all component styles
 │   ├── components/           Header, hero, timeline, cards, footer, icons
 │   └── data/content.js       All site content
 └── assets/images/
+
+supabase/schema.sql           Supabase table, image bucket, and RLS policies
 ```
 
 ## Updating content
 
+After setup, use the **Owner login** link in the footer or open `/admin`.
+Publishing saves directly to Supabase, so routine content changes do not need a
+code edit or redeploy.
+
 | What | Where |
 | --- | --- |
-| Résumé link | `resumeAsset` in `data/content.js` (paste any Google Drive share URL) |
-| Experience, projects, skills | the matching export in `data/content.js` |
+| First-run/default content | matching export in `src/features/portfolio/data/content.js` |
+| Résumé, profile photo, intro, About text | Admin → Profile & links / About |
+| Projects and experience | Admin → Projects / Experience (JSON editors) |
+| Skills, stats, achievements, social and contact links | Admin → Skills & contact (JSON editor) |
 | Coding-profile counts | automatic — see below |
 | Navigation items | `navigationItems` in `data/content.js` |
+
+## Admin setup (free Supabase project)
+
+The portfolio is a static GitHub Pages site. Supabase provides the database,
+Google sign-in, and public image storage. The site uses only the Supabase
+publishable/anon key; Row Level Security allows public reads of the website's
+content and restricts writes to the owner.
+
+1. Create a Supabase project on the Free plan.
+2. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql). It
+   creates the content table, profile image bucket, and owner-only write
+   policies. The owner email is `shadab.connect17@gmail.com` in the SQL and app
+   config.
+3. In **Project Settings → API**, copy the Project URL and publishable key (or
+   legacy anon key) into `supabaseUrl` and `supabaseAnonKey` in
+   `public/site-config.js`. These browser keys are public by design; never put
+   a `service_role` or secret key in that file.
+4. In **Authentication → Providers → Google**, enable Google and add a Web
+   OAuth client ID and secret. In Google Cloud, add the origins
+   `https://sha1am.github.io` and `http://localhost:3000`; set Google's
+   authorized redirect URI to the callback URL shown by Supabase (usually
+   `https://<project-ref>.supabase.co/auth/v1/callback`).
+5. In **Authentication → URL Configuration**, set the Site URL to
+   `https://sha1am.github.io/portfo1io/` and add redirect URLs
+   `https://sha1am.github.io/portfo1io/admin` and
+   `http://localhost:3000/admin`.
+6. Run `npm start`, open `http://localhost:3000/admin`, and sign in with
+   `shadab.connect17@gmail.com`. Commit and push `public/site-config.js` with
+   the public Supabase URL/key filled in so the deployed site connects to the
+   project too.
+
+Supabase's Free projects can pause after a week of low activity; resume the
+project in its dashboard if the site falls back to its checked-in content.
+See the [project pausing policy](https://supabase.com/docs/guides/platform/free-project-pausing)
+for the current behavior. For provider setup, see the
+[Google sign-in guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
+and the [Row Level Security guide](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+The content table contains public website copy. Image uploads are limited to
+5 MB and the supported image types. Supabase policies enforce owner-only writes
+even if someone bypasses the admin screen.
 
 ## Coding-profile counts
 
